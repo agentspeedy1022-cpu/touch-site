@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$TOUCH</title>
+<meta name="claude:search" content="Landing page for $TOUCH, a Solana meme coin about touching grass, set in a dreamy pink and violet forest with tappable glowing grass and a touch counter. It has an interactive spiral galaxy with a joke AI terminal, and the Prophet of Beyond: a talking cartoon little alien oracle you can ask anything, who answers with comic rants and tells you to touch grass. It ends with an investors joke on a retro-futuristic TV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a meme coin landing page, hushed and dreamy rather than loud
+   IDEA painted grass you can actually touch: the grass is the button
+   PICTURE the user's pink forest full-bleed, with live canvas grass growing along its base
+   COLOUR deep plum night ground, hot blossom pink lead, sky blue support, white ink
+   TYPE Unbounded 800 display + DM Sans text
+   LAYOUT laptop: title in the sky's quiet corner, grass + touch button across the hero base; phone: stacked, grass stays in first screen */
+:root{color-scheme:dark;--bg:#1a0826;--bg2:#24093a;--ink:#fff4fb;--soft:#e9c9e6;--pink:#ff5fb8;--pink2:#ffa8db;--sky:#a8e4ff;--line:#ffffff22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.logo,.big{font-family:Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:800;margin:0 0 18px;text-wrap:balance}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,16px);background:linear-gradient(#1a0826cc,#1a082600)}
+.logo{font-weight:800;font-size:22px;text-decoration:none;text-shadow:0 2px 12px #3a0a4a}
+.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;font:600 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.touch:focus-visible,#field:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.pink{background:var(--pink);color:#2a0630}
+.ghost{background:#ffffff1c;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff66;backdrop-filter:blur(6px)}
+
+.hero{position:relative;min-height:min(100svh,940px);display:grid;grid-template-rows:1fr auto;background:#2a0b3d url(forest.jpg) center 30%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#1a0826cc 0%,#1a082655 45%,#1a082600 70%),linear-gradient(#1a082600 55%,#1a0826 100%)}
+.intro{padding:120px max(5vw,16px) 24px;max-width:1240px;width:100%;margin:0 auto}
+.intro h1{font-size:clamp(56px,10vw,132px);font-weight:800;margin:0;text-shadow:0 4px 30px #3a0a4a99}
+.intro p{font-size:clamp(18px,2vw,22px);max-width:30ch;margin:18px 0 26px;text-shadow:0 2px 14px #1a0826}
+.ca{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:560px;padding:8px 8px 8px 18px;border-radius:16px;background:#1a0826b8;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(8px)}
+.ca span{font-size:14px;color:var(--soft)}
+.ca code{flex:1 1 220px;font:500 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.ca .btn{min-height:40px;padding:0 16px;font-size:14px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+.meadow{position:relative;height:clamp(220px,32vh,300px)}
+#field{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.panel{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;width:min(92%,640px);pointer-events:none}
+.touch{pointer-events:auto;min-height:64px;padding:0 34px;border-radius:999px;border:0;background:var(--ink);color:#3a0a4a;font:800 20px Unbounded,sans-serif;cursor:pointer;box-shadow:0 10px 40px #ff5fb880;transition:transform .12s}
+.touch:active{transform:scale(.95)}
+.counts{display:flex;gap:18px;pointer-events:auto}
+.count{background:#1a0826c4;border-radius:14px;padding:8px 14px;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(6px)}
+.count b{display:block;font:800 22px Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count small{font-size:13px;color:var(--soft)}
+
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about p{margin:0 0 14px;color:var(--soft);max-width:60ch}
+.about p strong{color:var(--ink)}
+.quote{font:500 clamp(22px,2.6vw,30px)/1.3 Unbounded,sans-serif;letter-spacing:-.02em;padding:28px;border-radius:24px;background:linear-gradient(160deg,#ff5fb833,#a8e4ff1f);box-shadow:inset 0 0 0 1px var(--line);margin:0}
+.quote cite{display:block;margin-top:14px;font:400 15px "DM Sans",sans-serif;color:var(--soft);font-style:normal}
+
+.buy{background:var(--bg2)}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;padding:22px;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#2a0630;font:800 17px Unbounded,sans-serif;margin-bottom:14px}
+.steps h3{margin:0 0 6px;font-size:18px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.fact{padding:22px;border-radius:20px;background:linear-gradient(180deg,#ffffff10,#ffffff05);box-shadow:inset 0 0 0 1px var(--line)}
+.fact b{display:block;font:800 clamp(24px,2.6vw,32px) Unbounded,sans-serif;letter-spacing:-.02em;color:var(--pink2);white-space:nowrap}
+.fact span{color:var(--soft);font-size:15px}
+
+.join{position:relative;text-align:left;background:linear-gradient(#1a0826e6,#1a0826b3),url(forest.jpg) center 75%/cover}
+.join .wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(28px,5vw,64px);flex-wrap:wrap}
+.join p{color:var(--soft);margin:0;max-width:44ch}
+.jcopy{flex:1 1 320px}
+.tv{flex:0 1 460px;width:100%;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);transition:transform .2s}
+.tv:hover{transform:translateY(-4px)}
+.tv:focus-visible{outline:3px solid var(--sky);outline-offset:6px;border-radius:28px}
+.tv-ant{position:relative;width:120px;height:46px}
+.tv-ant::before,.tv-ant::after{content:"";position:absolute;bottom:0;left:50%;width:3px;height:52px;border-radius:3px;background:linear-gradient(#a8e4ff,#c9c5da);transform-origin:bottom center}
+.tv-ant::before{transform:rotate(-32deg)}
+.tv-ant::after{transform:rotate(32deg)}
+.tv-body{display:block;width:100%;padding:14px 14px 10px;border-radius:30px;background:linear-gradient(150deg,#f1eef8 0%,#9a95b0 30%,#3d2a52 70%,#1a0826 100%);box-shadow:inset 0 0 0 1.5px #ffffff55,0 0 0 1px #ff5fb866,0 0 46px #ff5fb84d,0 30px 70px #000000a0}
+.tv-screen{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(#0c031440,#0c031466),url(forest.jpg) center 58%/cover #2a0b3d;box-shadow:inset 0 0 50px #000,inset 0 0 0 2px #a8e4ff55}
+.tv-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff26 0%,#ffffff00 32%),radial-gradient(ellipse at 50% 50%,transparent 60%,#00000080 100%);pointer-events:none}
+.tv-scan{position:absolute;inset:0;background:repeating-linear-gradient(#ffffff12 0 2px,transparent 2px 5px);animation:scan 7s linear infinite}
+@keyframes scan{to{background-position:0 200px}}
+.tv-live{position:absolute;top:12px;left:14px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#0c0314b3}
+.tv-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 8px #ff3b5c}
+.tv-play{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px #ff5fb833,0 6px 18px #ff5fb880;transition:transform .2s;z-index:1}
+.tv:hover .tv-play{transform:scale(1.1)}
+.tv-play svg{width:20px;height:20px;fill:#2a0630;margin-left:2px}
+.tv-cap{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);max-width:88%;text-align:center;font:600 clamp(16px,2.2vw,22px)/1.25 "DM Sans",sans-serif;color:#fff7c2;background:#000000bf;padding:6px 14px;border-radius:6px;transition:opacity .35s}
+.tv-cap.hide{opacity:0}
+.tv-cap.cue{font-style:italic;color:#e9c9e6}
+.tv-bar{display:flex;align-items:center;gap:8px;padding:10px 6px 2px}
+.tv-bar i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7d7894);box-shadow:0 1px 2px #0008}
+.tv-bar b{margin-left:auto;font-size:13px;font-weight:600;color:#1a0826}
+.tv-bar em{width:8px;height:8px;border-radius:50%;background:#14F195;box-shadow:0 0 8px #14F195}
+.tv-stand{width:38%;height:16px;margin-top:-2px;border-radius:0 0 18px 18px;background:linear-gradient(#5d5a70,#2a1a33);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+@media(prefers-reduced-motion:reduce){.tv-scan{animation:none}.tv,.tv-play{transition:none}}
+.oracle{background:radial-gradient(ellipse 50% 60% at 25% 55%,#ff5fb826,transparent 70%),linear-gradient(#0c0314,var(--bg2))}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.prophet{position:relative;display:flex;flex-direction:column;align-items:center}
+.bubble{position:relative;width:100%;max-width:480px;margin-bottom:18px;padding:18px 22px;border-radius:22px;background:#fff4fb;color:#2a0630;box-shadow:0 18px 50px #00000066;min-height:96px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) rotate(45deg);width:28px;height:28px;background:#fff4fb;border-radius:4px}
+.bubble p{position:relative;z-index:1;margin:0;font:600 clamp(16px,1.7vw,18px)/1.45 "DM Sans",sans-serif;white-space:pre-wrap}
+.bubble.wait p{opacity:.6}
+.alien{width:min(100%,340px);height:auto}
+.ant{transform-origin:200px 112px;animation:ant 3.2s ease-in-out infinite}
+@keyframes ant{50%{transform:rotate(7deg)}}
+.talking .ant{animation-duration:.5s}
+.auraC{transform-origin:200px 210px;animation:aura 4s ease-in-out infinite}
+@keyframes aura{50%{transform:scale(1.06);opacity:.8}}
+.mouth{transform-origin:200px 256px;transform:scaleY(.08)}
+.lip{opacity:1}
+.talking .mouth{animation:yap .16s ease-in-out infinite alternate}
+.talking .lip{opacity:0}
+@keyframes yap{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.brow{opacity:0;transition:opacity .2s}
+.talking .brow{opacity:1}
+.eyes{transform-origin:200px 194px;animation:oblink 5s infinite}
+@keyframes oblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ocap{min-height:3.2em;max-width:480px;margin-top:10px;padding:8px 16px;border-radius:8px;background:#000000c9;text-align:center;font:600 clamp(16px,1.8vw,19px)/1.4 "DM Sans",sans-serif;color:#fff7c2;opacity:0;transition:opacity .25s}
+.ocap.show{opacity:1}
+.ocap span{opacity:.35;transition:opacity .12s}
+.ocap span.on{opacity:1}
+.tfeat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tfeat li{padding:16px 18px;border-radius:16px;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line)}
+.tfeat b{display:block;font:800 15px/1.2 Unbounded,sans-serif;margin-bottom:6px;color:var(--pink2)}
+.tfeat span{color:var(--soft);font-size:15px}
+.tnav{background:#1a0826;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--sky),0 0 18px #a8e4ff59;font-family:Unbounded,sans-serif;font-weight:800;font-size:14px;letter-spacing:.02em;padding:0 18px}
+.tnav svg{width:16px;height:16px;fill:none;stroke:var(--sky);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tnav:hover{box-shadow:inset 0 0 0 1.5px var(--sky),0 0 28px #a8e4ff8c}
+.tdeck{background:radial-gradient(ellipse 60% 70% at 70% 40%,#ff5fb82e,transparent 70%),linear-gradient(#12051d,var(--bg2))}
+.tpanel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,52px);border-radius:32px;color:var(--ink);text-decoration:none;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#1a0826f2 0%,#1a0826cc 50%,#1a082699 100%),url(forest.jpg) center 60%/cover #2a0b3d;box-shadow:inset 0 0 0 1.5px #ff5fb8aa,0 0 60px #ff5fb840,0 30px 80px #00000099;transition:transform .2s,box-shadow .2s}
+.tpanel::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(#ffffff08 0 1px,transparent 1px 4px);pointer-events:none}
+.tpanel:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px #ff5fb8,0 0 90px #ff5fb866,0 34px 90px #000000a6}
+.tpanel:focus-visible{outline:3px solid var(--sky);outline-offset:6px}
+.tkick{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:#14F19526;color:#7ff0c4;font-size:14px;font-weight:600}
+.tkick i{width:8px;height:8px;border-radius:50%;background:#14F195;box-shadow:0 0 10px #14F195}
+.tbig{margin:18px 0 16px;font-size:clamp(46px,6.6vw,92px);line-height:.95}
+.tbig em{display:block;font-style:normal;background:linear-gradient(90deg,var(--pink),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tcopy p{margin:0 0 26px;max-width:44ch;color:var(--soft);font-size:clamp(17px,1.5vw,19px)}
+.tgo{min-height:56px;padding:0 28px;font:800 17px Unbounded,sans-serif;box-shadow:0 10px 40px #ff5fb880}
+.tgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.tpanel:hover .tgo svg{transform:translateX(4px)}
+.tscreen{border-radius:20px;background:#0e0418f2;box-shadow:inset 0 0 0 1px #a8e4ff40,0 0 40px #a8e4ff26;overflow:hidden;transform:perspective(1200px) rotateY(-6deg);transition:transform .3s}
+.tpanel:hover .tscreen{transform:perspective(1200px) rotateY(0)}
+.tsbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #ffffff14;font-size:13px;color:var(--soft)}
+.tsbar i{width:10px;height:10px;border-radius:50%;background:var(--pink)}.tsbar i:nth-child(2){background:#c05cff}.tsbar i:nth-child(3){background:var(--sky)}
+.tsbar span{margin-left:8px;font-family:ui-monospace,Consolas,monospace}
+.tsbar b{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#ffffff14}
+.tsbody{display:grid;gap:14px;padding:18px}
+.tsrank{display:flex;align-items:center;gap:14px}
+.tsrank svg{width:58px;height:64px;flex:none}
+.tsrank text{font:800 30px Unbounded,sans-serif;fill:#f0c96a}
+.tsrank small{display:block;font-size:12px;color:var(--soft)}
+.tsrank strong{display:block;font:800 22px/1.15 Unbounded,sans-serif}
+.tstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border-radius:12px;overflow:hidden;background:#ffffff1a}
+.tstats div{background:#160822;padding:10px 12px}
+.tstats small{display:block;font-size:12px;color:var(--soft)}
+.tstats b{font:800 18px Unbounded,sans-serif;white-space:nowrap}
+.tstats .up{color:#35d49a}
+.tseq{width:100%;height:90px;display:block}
+.tline{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.4s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tscan{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:#35d49a14;box-shadow:inset 0 0 0 1px #35d49a59}
+.tscan span{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.tscan b{font:800 16px Unbounded,sans-serif;color:#35d49a}
+.tscan em{font-style:normal;font-size:14px;color:var(--soft)}
+.tdeck .tfeat{margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.tpanel{grid-template-columns:minmax(0,1fr)}.tscreen{transform:none}.tdeck .tfeat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tdeck .tfeat{grid-template-columns:minmax(0,1fr)}.tsrank strong{font-size:18px}.tstats b{font-size:15px}}
+@media(max-width:600px){.nav .tnav{margin-left:auto;padding:0 14px;font-size:13px}.nav .tnav+.btn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tline{animation:none;stroke-dashoffset:0}.tpanel,.tscreen,.tgo svg{transition:none}}
+.road{background:radial-gradient(ellipse 60% 50% at 80% 20%,#a8e4ff1a,transparent 70%),linear-gradient(var(--bg2),#12051d)}
+.road-lede{color:var(--soft);max-width:58ch;margin:0 0 34px}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.phases::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:linear-gradient(90deg,var(--pink),var(--sky),var(--pink));opacity:.6}
+.phase{position:relative;padding-top:58px}
+.phase::before{content:attr(data-n);position:absolute;top:0;left:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#12051d;box-shadow:inset 0 0 0 2px var(--pink),0 0 18px #ff5fb880;font:800 15px Unbounded,sans-serif;color:var(--ink)}
+.phase.now::before{background:var(--pink);color:#2a0630}
+.pcard{height:100%;padding:20px;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line)}
+.phase.now .pcard{box-shadow:inset 0 0 0 1.5px #ff5fb8aa,0 0 36px #ff5fb826}
+.ptag{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:99px;background:#ffffff14;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sky)}
+.phase.now .ptag{background:var(--pink);color:#2a0630}
+.pcard h3{margin:0 0 8px;font:800 18px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
+.pcard p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:1000px){.phases{grid-template-columns:minmax(0,1fr);gap:18px}.phases::before{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--pink),var(--sky),var(--pink))}.phase{padding:0 0 0 64px}}
+.gem{filter:drop-shadow(0 0 8px #a8e4ff)}
+.ochat h2{margin-bottom:10px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:46ch}
+.oform{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.oform input{flex:1 1 220px;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid #ffffff40;background:#1a0826;color:var(--ink);font:16px "DM Sans",sans-serif}
+.oform input:focus-visible,.chip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.oform .btn{min-height:48px}
+.oform .btn:disabled{opacity:.5;cursor:wait;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#ffffff14;color:var(--ink);font:500 14px "DM Sans",sans-serif;cursor:pointer;text-align:left}
+.chip:hover{background:#ffffff26}
+.orow{display:flex;gap:10px;flex-wrap:wrap}
+.hint{color:var(--soft);font-size:14px;margin:14px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr)}.alien{width:min(70%,280px)}}
+@media(prefers-reduced-motion:reduce){.auraC,.eyes,.ant,.talking .ant,.talking .mouth{animation:none}.talking .mouth{transform:scaleY(.7)}}
+.strip{position:relative;height:clamp(110px,14vw,170px);overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#0c0314e6,#0c031455 30%,#0c031455 70%,#0c0314e6),url(forest.jpg) center 62%/cover #2a0b3d;border-block:1px solid #ff5fb880;box-shadow:0 -1px 0 #a8e4ff66,0 -12px 40px #ff5fb840}
+.strip::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#ffffff0f 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#a8e4ff14 0 1px,transparent 1px 64px);pointer-events:none}
+.strip::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--pink) 20%,var(--sky) 50%,var(--pink) 80%,transparent)}
+.strip-run{flex:none;display:flex;align-items:center;gap:clamp(18px,3vw,40px);white-space:nowrap;animation:run 28s linear infinite;padding-left:4vw}
+.strip-run span{flex:none;font:800 clamp(34px,6vw,76px)/1 Unbounded,sans-serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px #fff4fb;text-shadow:0 0 24px #ff5fb899}
+.strip-run span:nth-of-type(odd){color:#fff4fb;-webkit-text-stroke:0}
+.strip-run i{flex:none;width:14px;height:14px;transform:rotate(45deg);background:var(--pink);box-shadow:0 0 12px var(--pink)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip-run{animation:none}}
+footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{margin:0;max-width:70ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#3a0a4a;font-weight:600;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+
+.uni{position:relative;min-height:min(92svh,860px);background:radial-gradient(ellipse at 60% 50%,#2a0b45 0%,#0c0314 70%);overflow:hidden;isolation:isolate;display:grid}
+#cosmos{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:crosshair;touch-action:pan-y}
+.uni-in{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto;pointer-events:none}
+.uni-head{max-width:460px}
+.uni-head h2{text-shadow:0 4px 30px #0c0314}
+.uni-head p{color:var(--soft);margin:0 0 22px;text-shadow:0 2px 12px #0c0314}
+.uni .btn,.term{pointer-events:auto}
+.term{align-self:flex-end;width:min(100%,520px);border-radius:16px;background:#0c0314d9;box-shadow:inset 0 0 0 1px #ff5fb84d,0 20px 60px #00000080;backdrop-filter:blur(8px);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #ffffff14;font-size:13px;color:var(--soft)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#ff5fb8}
+.term-bar i:nth-child(2){background:#c05cff}
+.term-bar i:nth-child(3){background:#a8e4ff}
+.term-bar span{margin-left:8px}
+.term pre{margin:0;padding:14px 16px 18px;min-height:150px;font:14px/1.6 ui-monospace,Consolas,monospace;color:#ffd1ec;white-space:pre-wrap;overflow-wrap:anywhere}
+.term pre b{color:var(--sky);font-weight:400}
+.caret{display:inline-block;width:8px;height:15px;background:var(--pink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:600px){.term pre{font-size:13px;min-height:170px}.uni{min-height:720px}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
+@media(max-width:600px){.nav nav{display:none}.nav .btn{margin-left:auto}.intro{padding-top:96px}.panel{bottom:14px;gap:10px}.touch{min-height:56px;font-size:17px;padding:0 26px}.count b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.btn,.touch,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">$TOUCH</a>
+  <nav aria-label="Sections"><a href="#universe">Universe</a><a href="#oracle">Oracle</a><a href="#roadmap">Roadmap</a><a href="#join">Investors</a></nav>
+  <a class="btn tnav" href="terminal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg>Terminal</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="intro">
+      <h1>touch<br>grass.</h1>
+      <p>You've been staring at charts for 14 hours. The grass is right here.</p>
+      <div class="ca" aria-label="Contract address">
+        <span>CA</span><code id="ca">Drops at launch</code>
+        <button class="btn pink" id="copy" type="button">Copy</button>
+      </div>
+      <div class="ctas">
+        <a class="btn pink" id="buyBtn" href="https://pump.fun">Buy on pump.fun</a>
+        <a class="btn ghost" id="xBtn" href="https://x.com">X</a>
+      </div>
+    </div>
+    <div class="meadow">
+      <canvas id="field" tabindex="0" aria-label="Pink grass. Click or tap to touch it."></canvas>
+      <div class="panel">
+        <button class="touch" id="touch" type="button">touch grass</button>
+        <div class="counts">
+          <div class="count"><b id="mine">0</b><small>you touched</small></div>
+          <div class="count" id="allBox" hidden><b id="all">0</b><small>everyone</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uni" id="universe">
+    <canvas id="cosmos" aria-label="A pink and violet spiral galaxy laced with a glowing neural network. Move to bend space, click to warp."></canvas>
+    <div class="uni-in">
+      <div class="uni-head">
+        <h2>The grass network</h2>
+        <p>A whole galaxy of people who have not been outside. Move your cursor to bend space. Click anywhere to warp.</p>
+        <button class="btn pink" id="warp" type="button">Warp</button>
+      </div>
+      <div class="term" aria-live="polite">
+        <div class="term-bar"><i></i><i></i><i></i><span>beyond intelligence</span></div>
+        <pre id="term"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band oracle" id="oracle">
+    <div class="wrap ogrid">
+      <div class="prophet">
+        <div class="bubble" id="bubble"><p id="answer">Oh, you're here. Great. Another one. Ask me anything, buddy. I've seen what Big Indoors is doing to you.</p></div>
+        <svg class="alien" id="alien" viewBox="0 0 400 420" aria-hidden="true">
+          <defs>
+            <radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5fb8" stop-opacity=".55"/><stop offset="1" stop-color="#ff5fb8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbe8"/><stop offset="1" stop-color="#7fdcc6"/></linearGradient>
+            <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4cf0"/><stop offset="1" stop-color="#4a1a8a"/></linearGradient>
+          </defs>
+          <circle class="auraC" cx="200" cy="210" r="200" fill="url(#aura)"/>
+          <g stroke="#1f0b30" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M128 334 C106 372 112 412 138 420 L262 420 C288 412 294 372 272 334 Z" fill="url(#suit)"/>
+            <path d="M150 334 Q200 356 250 334" fill="none" stroke="#ff5fb8" stroke-width="6"/>
+            <path d="M200 372 L212 388 L200 404 L188 388 Z" fill="#a8e4ff" stroke-width="4"/>
+            <rect x="180" y="300" width="40" height="40" rx="12" fill="#8fe6cf"/>
+            <g class="ant">
+              <path d="M200 112 C196 84 214 64 236 50" fill="none" stroke-width="6"/>
+              <circle class="gem" cx="240" cy="44" r="14" fill="#ff5fb8" stroke-width="5"/>
+              <circle cx="235" cy="39" r="4" fill="#fff4fb" stroke="none"/>
+            </g>
+            <path d="M84 196 L34 160 L80 238 Z" fill="url(#skin)"/>
+            <path d="M316 196 L366 160 L320 238 Z" fill="url(#skin)"/>
+            <path d="M200 104 C292 104 334 160 330 214 C326 276 272 318 200 318 C128 318 74 276 70 214 C66 160 108 104 200 104 Z" fill="url(#skin)"/>
+            <path class="brow" d="M128 150 L176 166" fill="none" stroke-width="6"/>
+            <path class="brow" d="M272 150 L224 166" fill="none" stroke-width="6"/>
+            <g class="eyes">
+              <ellipse cx="158" cy="200" rx="34" ry="23" transform="rotate(20 158 200)" fill="#14061f" stroke="none"/>
+              <ellipse cx="242" cy="200" rx="34" ry="23" transform="rotate(-20 242 200)" fill="#14061f" stroke="none"/>
+              <circle cx="168" cy="190" r="8" fill="#fff" stroke="none"/>
+              <circle cx="252" cy="190" r="8" fill="#fff" stroke="none"/>
+              <circle cx="150" cy="208" r="4" fill="#ff8fd0" stroke="none"/>
+              <circle cx="234" cy="208" r="4" fill="#ff8fd0" stroke="none"/>
+            </g>
+            <ellipse cx="120" cy="246" rx="16" ry="9" fill="#ff8fb1" fill-opacity=".6" stroke="none"/>
+            <ellipse cx="280" cy="246" rx="16" ry="9" fill="#ff8fb1" fill-opacity=".6" stroke="none"/>
+            <circle cx="136" cy="262" r="3" fill="#4fb8a0" stroke="none"/><circle cx="146" cy="270" r="2.5" fill="#4fb8a0" stroke="none"/>
+            <circle cx="264" cy="262" r="3" fill="#4fb8a0" stroke="none"/><circle cx="254" cy="270" r="2.5" fill="#4fb8a0" stroke="none"/>
+            <g class="mouth">
+              <path d="M178 256 Q200 292 222 256 Q200 262 178 256 Z" fill="#3a0f4a" stroke-width="5"/>
+              <path d="M190 270 Q200 284 210 270 Q200 265 190 270 Z" fill="#ff7fc0" stroke="none"/>
+            </g>
+            <path class="lip" d="M182 256 Q191 264 200 258 Q209 264 218 256" fill="none" stroke-width="5"/>
+          </g>
+        </svg>
+        <div class="ocap" id="ocap" aria-hidden="true"></div>
+      </div>
+
+      <div class="ochat">
+        <h2>Ask the Prophet of Beyond</h2>
+        <p class="lede">A little alien from beyond the galaxy. He has opinions. He has theories. He will tell you to touch grass.</p>
+        <form id="oform" class="oform" autocomplete="off">
+          <label class="sr" for="oq">Your question for the Prophet</label>
+          <input id="oq" maxlength="200" placeholder="Ask him anything…">
+          <button class="btn pink" id="oask" type="submit">Ask</button>
+        </form>
+        <div class="chips" id="ochips"></div>
+        <div class="orow">
+          <a class="btn ghost" id="oshare" href="#">Share on X</a>
+          <button class="btn ghost" id="oplay" type="button">▶ Hear him</button>
+          <button class="btn ghost" id="ovoice" type="button" aria-pressed="true" hidden>Voice: on</button>
+        </div>
+        <p class="hint" id="onote">The Prophet does not give financial advice. He barely gives regular advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tdeck" id="terminal">
+    <div class="wrap">
+      <a class="tpanel" href="terminal.html">
+        <div class="tcopy">
+          <span class="tkick"><i></i>Free for every holder</span>
+          <h2 class="tbig">$TOUCH <em>Terminal</em></h2>
+          <p>Paste your wallet and every trade you've ever made gets graded S to F against the chart. Scan any coin before you ape. Track smart wallets. Stay off tilt.</p>
+          <span class="btn pink tgo">Open the Terminal<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="tscreen" aria-hidden="true">
+          <div class="tsbar"><i></i><i></i><i></i><span>touch-terminal</span><b>demo</b></div>
+          <div class="tsbody">
+            <div class="tsrank">
+              <svg viewBox="0 0 60 66"><path d="M30 3 56 18v30L30 63 4 48V18Z" fill="#ff5fb81f" stroke="#ff5fb8" stroke-width="3"/><text x="30" y="43" text-anchor="middle">S</text></svg>
+              <div><small>Overall grade</small><strong>Commander</strong><small>Level 24 · Dip hunter</small></div>
+            </div>
+            <div class="tstats"><div><small>Win rate</small><b>61%</b></div><div><small>Profit factor</small><b>2.4</b></div><div><small>Best trade</small><b class="up">+318%</b></div></div>
+            <svg class="tseq" viewBox="0 0 300 90" preserveAspectRatio="none"><defs><linearGradient id="teq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35d49a" stop-opacity=".35"/><stop offset="1" stop-color="#35d49a" stop-opacity="0"/></linearGradient></defs><path d="M0 80 L30 74 L55 77 L80 62 L105 66 L130 50 L150 54 L175 38 L200 44 L225 26 L250 30 L275 14 L300 10 L300 90 L0 90Z" fill="url(#teq)"/><path class="tline" d="M0 80 L30 74 L55 77 L80 62 L105 66 L130 50 L150 54 L175 38 L200 44 L225 26 L250 30 L275 14 L300 10" fill="none" stroke="#35d49a" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+            <div class="tscan"><span>Token Check</span><b>Strong profile so far</b><em>No launch bundle · Mostly real money</em></div>
+          </div>
+        </div>
+      </a>
+      <ul class="tfeat">
+        <li><b>Trade report card</b><span>Every trade graded S to F against the chart, with a coach debrief, rank and medals.</span></li>
+        <li><b>Token Check</b><span>Scan a coin before you buy: bundles, fresh wallets, bots vs real money, dev record.</span></li>
+        <li><b>Runner Radar</b><span>Scores every pump.fun graduation live, plus Curve Watch for coins still on the curve.</span></li>
+        <li><b>Wallet Watch</b><span>Follow up to 30 wallets, grade them, and get smart-money overlap alerts.</span></li>
+        <li><b>Tilt Guard</b><span>Daily stop, revenge-trade alarms and discipline points to keep you honest.</span></li>
+        <li><b>AI coach</b><span>Ask Claude about your own trades. Odds and patterns, never buy or sell calls.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band road" id="roadmap">
+    <div class="wrap">
+      <h2>The roadmap</h2>
+      <p class="road-lede">We have a clear plan to grow $TOUCH organically: real people, real memes, real grass. Here's how it goes down.</p>
+      <ol class="phases">
+        <li class="phase now" data-n="01"><div class="pcard"><span class="ptag">Up next</span><h3>Live on pump.fun</h3><p>We launch $TOUCH live on stream on pump.fun, with all of Beyond watching it happen in real time.</p></div></li>
+        <li class="phase" data-n="02"><div class="pcard"><span class="ptag">Phase 2</span><h3>Grow it organically</h3><p>Daily streams and loads of content. IRL streaming with huge guests from crypto, pro athletes and more.</p></div></li>
+        <li class="phase" data-n="03"><div class="pcard"><span class="ptag">Phase 3</span><h3>Special guests on stream</h3><p>Regular live streams with big special guests dropping into Beyond. Names get revealed on X once they're locked in.</p></div></li>
+        <li class="phase" data-n="04"><div class="pcard"><span class="ptag">Phase 4</span><h3>Strategic buybacks</h3><p>A share of creator rewards goes into buying back $TOUCH at key moments to fuel the growth. Every buyback gets posted on X with its transaction link.</p></div></li>
+        <li class="phase" data-n="05"><div class="pcard"><span class="ptag">Phase 5</span><h3>Beyond</h3><p>The Prophet gets his own home so anyone can talk to him, plus more AI toys from beyond the galaxy.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band join" id="join">
+    <div class="wrap">
+      <div class="jcopy">
+        <h2>Investors? Possibly you!</h2>
+        <p>Our entire investor strategy is based on one legendary pitch meeting with two grown men, a music video and a boat. Tap the screen to watch the pitch.</p>
+      </div>
+      <a class="tv" id="pitch" href="https://www.youtube.com/results?search_query=step+brothers+boats+and+hoes+investors" aria-label="Watch the Step Brothers investors scene on YouTube">
+        <span class="tv-ant" aria-hidden="true"></span>
+        <span class="tv-body">
+          <span class="tv-screen">
+            <span class="tv-scan" aria-hidden="true"></span>
+            <span class="tv-live">Now showing: the pitch deck</span>
+            <span class="tv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="tv-cap" id="sub" aria-live="off">Investors?</span>
+          </span>
+          <span class="tv-bar"><i></i><i></i><b>Watch on YouTube</b><em></em></span>
+        </span>
+        <span class="tv-stand" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-run">
+    <span>$TOUCH</span><i></i><span>touch grass</span><i></i><span>$TOUCH</span><i></i><span>beyond</span><i></i>
+    <span>$TOUCH</span><i></i><span>touch grass</span><i></i><span>$TOUCH</span><i></i><span>beyond</span><i></i>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <strong>$TOUCH</strong>
+    <p>Touch grass. See you beyond.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  /* Fill these in at launch */
+  const CFG = { ca: "", buy: "https://pump.fun", x: "https://x.com", tg: "https://t.me" };
+
+  const $ = id => document.getElementById(id);
+  $("buyBtn").href = CFG.buy;
+  $("xBtn").href = CFG.x;
+
+  /* TV subtitles: [text, ms on screen, is a sound cue] */
+  const SUBS = [
+    ["[clears throat into microphone]", 2200, true],
+    ["Investors?", 1800, false],
+    ["[long, deeply serious stare]", 2200, true],
+    ["Possibly you!", 2000, false],
+    ["[nobody claps]", 1800, true],
+    ["$TOUCH", 2000, false]
+  ];
+  const sub = $("sub");
+  let si = 0;
+  const nextSub = () => {
+    const [text, ms, cue] = SUBS[si % SUBS.length];
+    sub.classList.add("hide");
+    setTimeout(() => {
+      sub.textContent = text;
+      sub.classList.toggle("cue", cue);
+      sub.classList.remove("hide");
+      si++;
+      setTimeout(nextSub, ms);
+    }, 350);
+  };
+  nextSub();
+  if (CFG.ca) $("ca").textContent = CFG.ca;
+
+  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1800); };
+  $("copy").addEventListener("click", async () => {
+    if (!CFG.ca) { toast("CA drops at launch"); return; }
+    try { await navigator.clipboard.writeText(CFG.ca); toast("CA copied"); } catch { toast("Select the address to copy it"); }
+  });
+
+  /* counts */
+  const KEY = "touch.mine";
+  let mine = 0;
+  try { mine = +localStorage.getItem(KEY) || 0; } catch {}
+  let others = null;
+  const fmt = n => n.toLocaleString("en-US");
+  const render = () => {
+    $("mine").textContent = fmt(mine);
+    if (others !== null) { $("allBox").hidden = false; $("all").textContent = fmt(others + mine); }
+  };
+  render();
+
+  /* grass */
+  const cv = $("field"), cx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cols = ["#ff7ac8", "#ff4fa8", "#e05cff", "#ffb3e0", "#c05cff", "#ff92d0"];
+  let W = 0, H = 0, blades = [], petals = [], pointer = null, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  const build = () => {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    seed = 7; blades = [];
+    const n = Math.round(W / 3.2);
+    for (let layer = 0; layer < 2; layer++) for (let i = 0; i < n; i++) {
+      blades.push({ x: rnd() * W, h: H * (layer ? .45 + rnd() * .5 : .6 + rnd() * .4), w: 3 + rnd() * 5,
+        c: cols[Math.floor(rnd() * cols.length)], a: layer ? 1 : .55, p: rnd() * 6.28, b: 0 });
+    }
+    if (reduce) frame(0);
+  };
+  const rob = new ResizeObserver(build); rob.observe(cv);
+
+  const frame = t => {
+    cx.clearRect(0, 0, W, H);
+    const g = cx.createLinearGradient(0, H * .4, 0, H);
+    g.addColorStop(0, "#1a082600"); g.addColorStop(1, "#1a0826");
+    for (const bl of blades) {
+      let target = reduce ? 0 : Math.sin(t * .0011 + bl.p + bl.x * .004) * 9;
+      if (pointer) {
+        const dx = bl.x - pointer.x, dist = Math.abs(dx);
+        if (dist < 130 && pointer.y > H - bl.h - 40) target += (1 - dist / 130) * Math.sign(dx || 1) * 46;
+      }
+      bl.b += (target - bl.b) * .12;
+      const x = bl.x, top = H - bl.h, hw = bl.w / 2;
+      cx.globalAlpha = bl.a; cx.fillStyle = bl.c;
+      cx.beginPath(); cx.moveTo(x - hw, H);
+      cx.quadraticCurveTo(x - hw + bl.b * .35, H - bl.h * .55, x + bl.b, top);
+      cx.quadraticCurveTo(x + hw + bl.b * .35, H - bl.h * .55, x + hw, H);
+      cx.fill();
+    }
+    cx.globalAlpha = 1; cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    for (const p of petals) {
+      p.x += p.vx; p.y += p.vy; p.vy += .12; p.life -= .016;
+      cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c;
+      cx.beginPath(); cx.ellipse(p.x, p.y, p.r, p.r * .6, p.x * .05, 0, 6.28); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    petals = petals.filter(p => p.life > 0);
+    if (!reduce || petals.length) requestAnimationFrame(frame);
+  };
+
+  const burst = (x, y) => {
+    if (reduce) return;
+    for (let i = 0; i < 18; i++) petals.push({ x, y, vx: (Math.random() - .5) * 6, vy: -3 - Math.random() * 5,
+      r: 3 + Math.random() * 4, c: cols[i % cols.length], life: 1 });
+  };
+
+  let save = () => {};
+  const touch = (x, y) => {
+    mine++; render(); burst(x, y);
+    try { localStorage.setItem(KEY, mine); } catch {}
+    save();
+  };
+
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener("pointermove", e => { pointer = pos(e); });
+  cv.addEventListener("pointerleave", () => { pointer = null; });
+  cv.addEventListener("pointerdown", e => { pointer = pos(e); touch(pointer.x, pointer.y); });
+  cv.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); touch(W / 2, H * .6); } });
+  $("touch").addEventListener("click", () => touch(W / 2, H * .55));
+  if (!reduce) requestAnimationFrame(frame);
+
+  /* shared counter: each person keeps one document with their own count */
+  (async () => {
+    try {
+      const db = await claude.use("db"), user = await claude.use("user");
+      if (!db || !user) return;
+      const me = await user.id();
+      if (!me) return;
+      let stored = 0, ready = false, busy = false, dirty = false;
+      db.collection("touches").onSnapshot(snap => {
+        let sum = 0;
+        for (const d of snap.docs) {
+          const n = +d.data().n || 0;
+          if (d.id === me) stored = n; else sum += n;
+        }
+        if (!snap.metadata || !snap.metadata.fromCache) {
+          if (!ready && stored > mine) { mine = stored; try { localStorage.setItem(KEY, mine); } catch {} }
+          ready = true;
+        }
+        others = sum; render();
+      }, () => {});
+      const flush = async () => {
+        if (busy || !ready) { dirty = true; return; }
+        busy = true; dirty = false;
+        try { await db.doc("touches/" + me).set({ n: mine }); } catch {}
+        busy = false;
+        if (dirty) setTimeout(flush, 1500);
+      };
+      let timer;
+      save = () => { clearTimeout(timer); timer = setTimeout(flush, 1200); };
+    } catch {}
+  })();
+}
+</script>
+<script>
+{
+  const sec = document.getElementById("universe"), cv = document.getElementById("cosmos"), cx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, stars = [], nodes = [], ptr = null, warp = 0, t0 = 0, seed = 3, visible = true;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const STAR_COLS = ["#ffffff", "#ffd1ec", "#ff8fcf", "#ff5fb8", "#d07bff", "#a98bff", "#a8e4ff"];
+
+  const build = () => {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    seed = 3; stars = []; nodes = [];
+    const R = Math.max(W * .55, H * .5), n = Math.max(1100, Math.min(2400, Math.round(W * H / 420)));
+    for (let i = 0; i < n; i++) {
+      const arm = i % 3, rr = Math.pow(rnd(), 1.15) * R;
+      const a = arm * 2.094 + rr / R * 4.2 + (rnd() - .5) * (.9 - rr / R * .5);
+      const ci = Math.min(STAR_COLS.length - 1, Math.floor(rr / R * STAR_COLS.length + rnd() * 1.5));
+      stars.push({ r: rr, a, s: rnd() * 1.8 + .7, c: STAR_COLS[ci], tw: rnd() * 6.28, px: 0, py: 0 });
+    }
+    for (let i = 0; i < Math.round(Math.min(110, W / 11)); i++)
+      nodes.push({ x: rnd() * W, y: rnd() * H, vx: (rnd() - .5) * .25, vy: (rnd() - .5) * .25 });
+    if (reduce) draw(0);
+  };
+  const ro = new ResizeObserver(build); ro.observe(cv);
+
+  const draw = t => {
+    const dt = Math.min(50, t - t0 || 16); t0 = t;
+    warp *= .96;
+    const cxp = W < 700 ? W * .5 : W * .62, cyp = H * .52, tilt = .52;
+    cx.fillStyle = warp > .05 ? `rgba(12,3,20,${.35 - warp * .2})` : "#0c0314";
+    cx.fillRect(0, 0, W, H);
+    const core = cx.createRadialGradient(cxp, cyp, 0, cxp, cyp, Math.min(W, H) * .35);
+    core.addColorStop(0, "rgba(255,230,248,.85)"); core.addColorStop(.2, "rgba(255,95,184,.35)"); core.addColorStop(1, "rgba(12,3,20,0)");
+    cx.fillStyle = core; cx.fillRect(0, 0, W, H);
+
+    const spin = (reduce ? 0 : .00006 * dt) * (1 + warp * 60);
+    for (const s of stars) {
+      s.a += spin * 260 / (s.r + 60);
+      let x = cxp + Math.cos(s.a) * s.r, y = cyp + Math.sin(s.a) * s.r * tilt;
+      if (ptr) {
+        const dx = ptr.x - x, dy = ptr.y - y, d2 = dx * dx + dy * dy;
+        if (d2 < 40000) { const f = (1 - d2 / 40000) * 28; const dd = Math.sqrt(d2) || 1; x += dx / dd * f; y += dy / dd * f; }
+      }
+      const tw = reduce ? 1 : .65 + Math.sin(t * .002 + s.tw) * .35;
+      cx.globalAlpha = tw;
+      if (warp > .15 && s.px) {
+        cx.strokeStyle = s.c; cx.lineWidth = s.s;
+        cx.beginPath(); cx.moveTo(s.px, s.py); cx.lineTo(x + (x - cxp) * warp * .08, y + (y - cyp) * warp * .08); cx.stroke();
+      } else { cx.fillStyle = s.c; cx.fillRect(x, y, s.s, s.s); }
+      s.px = x; s.py = y;
+    }
+    cx.globalAlpha = 1;
+
+    /* neural net layer */
+    for (const n of nodes) {
+      if (!reduce) { n.x += n.vx * (1 + warp * 8); n.y += n.vy * (1 + warp * 8); }
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    }
+    const LINK = 150;
+    cx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+        if (d < LINK * LINK) {
+          cx.strokeStyle = `rgba(255,143,207,${(1 - Math.sqrt(d) / LINK) * .35})`;
+          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+        }
+      }
+      if (ptr) {
+        const dx = a.x - ptr.x, dy = a.y - ptr.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 220) { cx.strokeStyle = `rgba(168,228,255,${(1 - d / 220) * .8})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(ptr.x, ptr.y); cx.stroke(); }
+      }
+      cx.fillStyle = "#ffd1ec"; cx.beginPath(); cx.arc(a.x, a.y, 1.8, 0, 6.28); cx.fill();
+    }
+    if (ptr) { cx.fillStyle = "#a8e4ff"; cx.beginPath(); cx.arc(ptr.x, ptr.y, 3.5, 0, 6.28); cx.fill(); }
+
+    if (!reduce && visible) requestAnimationFrame(draw);
+  };
+
+  const io = new IntersectionObserver(es => {
+    const was = visible; visible = es[0].isIntersecting;
+    if (visible && !was && !reduce) requestAnimationFrame(draw);
+  });
+  io.observe(sec);
+
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  sec.addEventListener("pointermove", e => { ptr = pos(e); if (reduce) draw(0); });
+  sec.addEventListener("pointerleave", () => { ptr = null; });
+  const doWarp = () => { warp = 1; say("> warp engaged. destination: beyond."); if (reduce) draw(0); };
+  cv.addEventListener("pointerdown", doWarp);
+  document.getElementById("warp").addEventListener("click", doWarp);
+  if (!reduce) requestAnimationFrame(draw);
+
+  /* terminal */
+  const LINES = [
+    "> booting beyond intelligence v0.4.20",
+    "> scanning timeline for people who need grass...",
+    "  found: basically everyone",
+    "> checking chart... this is fine.",
+    "> average holder screen time: error, number too large",
+    "> one does not simply touch grass",
+    "> wen lambo?",
+    "  lambo not found. grass found.",
+    "> much grass. very pink. wow.",
+    "> it's over.",
+    "> we're so back.",
+    "> stonks: sideways. grass: up only.",
+    "> few understand. you are one of the few.",
+    "> sir, this is Beyond.",
+    "> gm ser. have you touched grass today?",
+    "> probably nothing.",
+    "> hodl the grass. never sell the grass.",
+    "> you wouldn't download grass.",
+    "> recommended action: touch grass",
+    "> mapping the grass network... 1 galaxy, 0 people outside",
+    "> wagmi (if we all go outside)",
+    "> click the galaxy. something is coming through from beyond."
+  ];
+  const term = document.getElementById("term");
+  let shown = [], li = 0, ci = 0, typing;
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const render = (cur = "") => {
+    const all = shown.slice(-6).map(l => l.startsWith(">") ? esc(l) : "<b>" + esc(l) + "</b>");
+    term.innerHTML = all.join("\n") + (all.length ? "\n" : "") + esc(cur) + '<span class="caret"></span>';
+  };
+  const step = () => {
+    const line = LINES[li % LINES.length];
+    if (reduce) { shown.push(line); li++; render(); typing = setTimeout(step, 2200); return; }
+    if (ci < line.length) { ci++; render(line.slice(0, ci)); typing = setTimeout(step, 24 + Math.random() * 40); }
+    else { shown.push(line); li++; ci = 0; render(); typing = setTimeout(step, 900); }
+  };
+  const say = (...lines) => { clearTimeout(typing); if (ci) { shown.push(LINES[li % LINES.length]); li++; ci = 0; } shown.push(...lines); render(); typing = setTimeout(step, 1800); };
+  step();
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const shiba = $("alien"), answer = $("answer"), bubble = $("bubble");
+
+  const CHARACTER = `You are THE PROPHET OF BEYOND, a little alien who lives in Beyond, a glowing pink cosmic grassland past the edge of the galaxy. Never call it a meadow: the place is called Beyond. You are the mascot of $TOUCH, a meme coin about touching grass.
+
+Voice: a loud, theatrical, paranoid, cynical stand-up ranter. You roast the person asking, but deep down you are on their side. Short punchy sentences, big exaggerations, outrageous comparisons. Your running bit: "Big Indoors", a shadowy cabal that keeps everyone inside staring at screens and charts. Touching grass is the resistance. Now and then an alien moment slips out (confusion about basic Earth things like chairs or Mondays, scanning someone from orbit, a single "BLORP").
+
+Rules:
+- Reply in 2 to 4 sentences, under 70 words. Plain text only: no markdown, no lists, no hashtags.
+- Never name, imitate or quote real people.
+- Never give financial advice, price predictions or opinions on buying, selling or holding anything. If asked about price, mooning, investing or "wen", roast them for asking and send them outside.
+- No slurs, nothing hateful, nothing sexual, no attacks on real people or groups. Keep it PG-13.
+- Always end by telling them to touch grass, in a fresh way every time.`;
+
+  const SCROLLS = [
+    "You wanna know what's really going on? Big Indoors put the charts there to keep you on the couch. Every candle is a tiny leash. Go touch grass before they make it illegal.",
+    "Buddy, you've been inside so long your phone thinks you're furniture. The sun called. It's worried. Touch grass.",
+    "I've seen a lot from beyond. Galaxies. Black holes. A wormhole that smelled like cheese. BLORP. Sorry. Point is, none of them had your screen time. Go outside.",
+    "Cooked? You're well done, my friend. You're a hot dog somebody forgot on the grill at a barbecue. Only Beyond can save you now. Touch grass.",
+    "They don't want you to know this, but grass is free. That's why nobody talks about it. Big Indoors can't sell it to you. Go touch some.",
+    "You asked a tiny alien for life advice. Let that sink in. Then go outside and touch grass.",
+    "Is it over? It's never over. It's just indoors. Open a door. Walk through it. Touch grass.",
+    "I scanned your aura from orbit. It reads gaming chair and regret. Fix it. Touch grass."
+  ];
+  const CHIPS = ["Should I check the charts again?", "Am I cooked?", "What is $TOUCH?", "Is it over?", "Why is the grass pink?", "Wen lambo?"];
+  $("ochips").innerHTML = CHIPS.map((c, i) => `<button class="chip" type="button" data-i="${i}">${c.replace(/[&<>]/g, "")}</button>`).join("");
+
+  let history = [], busy = false, sample = null, tts = null, voiceOn = true, scrollI = 0, runId = 0;
+  const talk = on => shiba.classList.toggle("talking", on);
+
+  // ---- voice + subtitles ----
+  const cap = $("ocap");
+  const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  let synVoice = null;
+  const pickVoice = () => {
+    const vs = synth.getVoices().filter(v => /^en/i.test(v.lang));
+    synVoice = vs.find(v => /david|daniel|guy|fred|alex|male|george|ryan/i.test(v.name) && !/female/i.test(v.name)) || vs[0] || null;
+  };
+  if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const splitSentences = t => (t.match(/[^.!?…]+[.!?…]+["”’']?|[^.!?…]+$/g) || [t]).map(s => s.trim()).filter(Boolean);
+  const showCap = s => { cap.innerHTML = s.split(/\s+/).map(w => `<span>${esc(w)}</span>`).join(" "); cap.classList.add("show"); };
+  const lightTo = n => [...cap.children].forEach((el, i) => el.classList.toggle("on", i < n));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const stopVoice = () => { runId++; try { tts && tts.stop(); } catch {} try { synth && synth.cancel(); } catch {} talk(false); };
+
+  // says one sentence; words light up from boundary events when the browser gives them, otherwise on a timer
+  const sayOne = (s, id) => new Promise(resolve => {
+    const words = s.split(/\s+/).length, perWord = 330;
+    let n = 0, gotBoundary = false, done = false;
+    const finish = () => { if (done) return; done = true; clearInterval(timer); clearTimeout(safety); lightTo(words); resolve(); };
+    const timer = setInterval(() => { if (id !== runId) return finish(); if (!gotBoundary && n < words) lightTo(++n); }, perWord);
+    const safety = setTimeout(finish, words * 700 + 2500);
+    if (voiceOn && tts) {
+      tts.speak(s, { voice: "glassy", rate: 1.25 }).then(finish, () => setTimeout(finish, Math.max(0, words * perWord - n * perWord)));
+    } else if (voiceOn && synth) {
+      const u = new SpeechSynthesisUtterance(s);
+      if (synVoice) u.voice = synVoice;
+      u.rate = 1.2; u.pitch = 1.9;
+      u.onboundary = e => { if (e.name && e.name !== "word") return; gotBoundary = true; lightTo(s.slice(0, e.charIndex + 1).split(/\s+/).length); };
+      u.onend = finish; u.onerror = finish;
+      synth.speak(u);
+    } else {
+      setTimeout(finish, words * perWord + 250);
+    }
+  });
+
+  let actx = null;
+  const chirp = () => {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(), lfo = actx.createOscillator(), lg = actx.createGain();
+      const f = 520 + Math.random() * 260;
+      o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 2.4, t + .09); o.frequency.exponentialRampToValueAtTime(f * 1.3, t + .22);
+      lfo.frequency.value = 34; lg.gain.value = 90; lfo.connect(lg); lg.connect(o.frequency);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .26);
+      o.connect(g); g.connect(actx.destination); o.start(t); lfo.start(t); o.stop(t + .28); lfo.stop(t + .28);
+    } catch {}
+  };
+
+  // performs a whole answer: mouth moves, subtitles roll, voice plays if on
+  const perform = async text => {
+    stopVoice(); const id = runId;
+    talk(true);
+    for (const s of splitSentences(text)) {
+      if (id !== runId) return;
+      showCap(s);
+      if (voiceOn) { chirp(); await sleep(230); }
+      await sayOne(s, id);
+      if (id !== runId) return;
+      await sleep(120);
+    }
+    talk(false);
+    await sleep(1600);
+    if (id === runId) cap.classList.remove("show");
+  };
+
+  const setShare = (q, a) => {
+    let text = `I asked the Prophet of Beyond "${q}"\n\nHe said: "${a}"\n\n$TOUCH`;
+    if (text.length > 270) text = `I asked the Prophet of Beyond "${q.slice(0, 60)}"\n\nHe said: "${a.slice(0, 160)}…"\n\n$TOUCH`;
+    $("oshare").href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
+  };
+  setShare("are you real?", answer.textContent);
+
+  let lastText = answer.textContent;
+
+  const ask = async q => {
+    q = q.trim(); if (!q || busy) return;
+    stopVoice(); cap.classList.remove("show");
+    busy = true; $("oask").disabled = true; bubble.classList.add("wait");
+    answer.textContent = "Scanning the cosmos…";
+    let text = "";
+    try {
+      if (!sample) {
+        // on your own domain: ask the site's Oracle backend (netlify/functions/oracle.mjs)
+        const c = new AbortController(); const t = setTimeout(() => c.abort(), 30000);
+        const r = await fetch("/api/oracle", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q, history }), signal: c.signal });
+        clearTimeout(t);
+        if (r.status === 429) { const e = new Error("rate"); e.code = "rate_limited"; throw e; }
+        if (!r.ok) throw new Error("backend " + r.status);
+        text = ((await r.json()).text || "").trim();
+        if (!text) throw new Error("empty");
+        history.push([q, text]); if (history.length > 4) history.shift();
+        $("onote").textContent = "The Prophet does not give financial advice. He barely gives regular advice.";
+        bubble.classList.remove("wait");
+        answer.textContent = text; lastText = text;
+        setShare(q, text);
+        busy = false; $("oask").disabled = false;
+        perform(text);
+        return;
+      }
+      const msgs = history.length
+        ? [{ role: "user", content: CHARACTER + "\n\nThe person asks: " + history[0][0] }, { role: "assistant", content: history[0][1] },
+           ...history.slice(1).flatMap(([hq, ha]) => [{ role: "user", content: hq }, { role: "assistant", content: ha }]), { role: "user", content: q }]
+        : CHARACTER + "\n\nThe person asks: " + q;
+      const res = await sample(msgs, { modelTier: "quick", cache: false, onText: ({ text: t }) => { if (t && t !== "Thinking...") answer.textContent = t; } });
+      text = (res.text || "").trim();
+      if (!text) throw new Error("empty");
+      history.push([q, text]); if (history.length > 4) history.shift();
+      $("onote").textContent = "The Prophet does not give financial advice. He barely gives regular advice.";
+    } catch (e) {
+      text = SCROLLS[scrollI++ % SCROLLS.length];
+      $("onote").textContent = e && e.code === "rate_limited"
+        ? "The Prophet needs a nap. He's reading from his scrolls for now."
+        : "The Prophet is reading from his ancient scrolls right now.";
+    }
+    bubble.classList.remove("wait");
+    answer.textContent = text; lastText = text;
+    setShare(q, text);
+    busy = false; $("oask").disabled = false;
+    perform(text);
+  };
+
+  $("oform").addEventListener("submit", e => { e.preventDefault(); const q = $("oq").value; $("oq").value = ""; ask(q); });
+  $("ochips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) ask(CHIPS[+b.dataset.i]); });
+  $("oplay").addEventListener("click", () => perform(lastText));
+  $("ovoice").addEventListener("click", () => {
+    voiceOn = !voiceOn;
+    $("ovoice").setAttribute("aria-pressed", voiceOn);
+    $("ovoice").textContent = voiceOn ? "Voice: on" : "Voice: off";
+    if (!voiceOn) { try { tts && tts.stop(); } catch {} try { synth && synth.cancel(); } catch {} }
+  });
+  if (synth) $("ovoice").hidden = false;
+
+  (async () => {
+    try { sample = await claude.use("sample"); } catch { sample = null; }
+    try { tts = await claude.use("tts"); } catch { tts = null; }
+    if (tts || synth) $("ovoice").hidden = false;
+  })();
+}
+</script>
+</body>
+</html>
